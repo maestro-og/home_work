@@ -3,6 +3,12 @@
 #include <math.h>
 
 /*
+- @brief запрашивает у пользователя шаг изменения аргумента
+- @return значение шага h (h > 0)
+*/
+double input();
+
+/*
 - @brief вычисляет значение функции 3**x
 - @param x - значение аргумента
 - @return значение функции
@@ -32,14 +38,26 @@ double sumE(const double x, const double e);
 int main(){
     const double a = 0.1;
     const double b = 1.0;
-    const double h = 0.1;
+    const double h = input();
     const double e = 0.0001;
 
-    printf("x      y        S\n");
+    printf(" x        y        S\n");
     for (double x = a; x <= b + DBL_EPSILON; x += h){
         printf("%.2lf   %.5lf  %.5lf\n", x, Y(x), sumE(x, e));
     }
     return 0;
+}
+
+double input() {
+    printf("Enter step: ");
+    double h = 0;
+    
+    if (scanf("%lf", &h) != 1 || h < DBL_EPSILON){
+        fprintf(stderr, "Error\n");
+        exit(1);
+    }
+    
+    return h;
 }
 
 double Y(const double x){
@@ -53,9 +71,11 @@ double Coef(const double x, const int i){
 double sumE(const double x, const double e){
     double a = 1.0;
     double result = 0;
+    
     for (int i = 0; fabs(a) >= e - DBL_EPSILON; i++){
         result += a;
         a *= Coef(x, i);
     }
+    
     return result;
 }
