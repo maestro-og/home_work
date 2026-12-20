@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <float.h>
 #include <math.h>
+#include <stdlib.h>
 
 /*
 - @brief запрашивает у пользователя шаг изменения аргумента
@@ -72,7 +73,7 @@ double sumE(const double x, const double e){
     double a = 1.0;
     double result = 0;
     
-    for (int i = 0; fabs(a) >= e - DBL_EPSILON; i++){
+    for (int i = 0; fabs(a) >= e; i++){
         result += a;
         a *= Coef(x, i);
     }
